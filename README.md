@@ -1,4 +1,4 @@
-# Road Crack Detection System
+# Road Analysis Vision System
 
 Sistem deteksi kerusakan jalan berbasis pengolahan citra digital. Input berupa video rekaman smartphone/dashcam motor, diproses secara offline menggunakan metode computer vision ringan tanpa AI berat.
 
