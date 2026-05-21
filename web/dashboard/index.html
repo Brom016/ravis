@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Crack Detection - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>Road Crack</h2>
+            <p>Detection System</p>
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-page="dashboard">
+                <a href="#dashboard">Dashboard</a>
+            </li>
+            <li data-page="videos">
+                <a href="#videos">Videos</a>
+            </li>
+            <li data-page="results">
+                <a href="#results">Results</a>
+            </li>
+            <li data-page="about">
+                <a href="#about">About</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="topbar-right">
+                <span id="live-indicator" class="live-indicator">● Live</span>
+                <span id="last-update"></span>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <section id="page-dashboard" class="page active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📹</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-total-videos">0</span>
+                        <span class="stat-label">Total Videos</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">⚠️</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-total-detections">0</span>
+                        <span class="stat-label">Total Detections</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">🔍</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-avg-confidence">0%</span>
+                        <span class="stat-label">Avg Confidence</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-done-videos">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="card">
+                    <h3>Detections by Type</h3>
+                    <canvas id="chart-type" height="250"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Detections by Severity</h3>
+                    <canvas id="chart-severity" height="250"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Recent Videos</h3>
+                <div class="table-container">
+                    <table id="recent-videos-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Filename</th>
+                                <th>Status</th>
+                                <th>Damages</th>
+                                <th>Uploaded</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-videos-body">
+                            <tr><td colspan="5">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos Page -->
+        <section id="page-videos" class="page">
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="search-video" placeholder="Search videos...">
+                </div>
+                <select id="filter-status">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="done">Done</option>
+                    <option value="error">Error</option>
+                </select>
+            </div>
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Filename</th>
+                                <th>Size</th>
+                                <th>Duration</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Uploaded</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="videos-table-body">
+                            <tr><td colspan="8">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="videos-pagination"></div>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section id="page-results" class="page">
+            <div class="toolbar">
+                <select id="result-video-select">
+                    <option value="">Select a video...</option>
+                </select>
+                <select id="filter-damage-type">
+                    <option value="">All Types</option>
+                    <option value="retak">Retak</option>
+                    <option value="lubang">Lubang</option>
+                    <option value="tidak_rata">Tidak Rata</option>
+                    <option value="normal">Normal</option>
+                </select>
+            </div>
+            <div id="result-detail" class="card" style="display:none;">
+                <div class="result-summary">
+                    <div class="summary-item">
+                        <strong>Video:</strong> <span id="rd-filename"></span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Status:</strong> <span id="rd-status" class="badge"></span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Total Detections:</strong> <span id="rd-total"></span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Avg Confidence:</strong> <span id="rd-confidence"></span>
+                    </div>
+                </div>
+                <div class="result-stats-row">
+                    <div class="result-stat retak">Retak: <span id="rd-retak">0</span></div>
+                    <div class="result-stat lubang">Lubang: <span id="rd-lubang">0</span></div>
+                    <div class="result-stat tidak-rata">Tidak Rata: <span id="rd-tidak-rata">0</span></div>
+                    <div class="result-stat normal">Normal: <span id="rd-normal">0</span></div>
+                </div>
+                <h4>Detection Log</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Frame</th>
+                                <th>Timestamp</th>
+                                <th>Type</th>
+                                <th>Confidence</th>
+                                <th>Area</th>
+                                <th>Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detections-table-body">
+                            <tr><td colspan="6">No detections</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="detections-pagination"></div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="page-about" class="page">
+            <div class="card">
+                <h3>Sistem Deteksi Kerusakan Jalan</h3>
+                <p>Berbasis Pengolahan Citra Digital</p>
+                <hr>
+                <h4>Teknologi:</h4>
+                <ul>
+                    <li><strong>Desktop App:</strong> Python, OpenCV, NumPy, Tkinter</li>
+                    <li><strong>API Server:</strong> PHP, MySQL, PDO</li>
+                    <li><strong>Dashboard:</strong> HTML5, CSS3, JavaScript, Chart.js</li>
+                </ul>
+                <h4>Metode Pengolahan:</h4>
+                <ul>
+                    <li>Image Enhancement (CLAHE, Gaussian Blur, Sharpening)</li>
+                    <li>Region of Interest (ROI) Extraction</li>
+                    <li>Edge Detection (Canny, Sobel)</li>
+                    <li>Contour Detection &amp; Analysis</li>
+                    <li>Texture &amp; Shape Classification</li>
+                </ul>
+                <h4>Jenis Kerusakan:</h4>
+                <ul>
+                    <li><span class="badge" style="background:#ff0000">Retak</span> - Crack</li>
+                    <li><span class="badge" style="background:#ffff00;color:#000">Lubang</span> - Pothole</li>
+                    <li><span class="badge" style="background:#ffa500">Tidak Rata</span> - Uneven Surface</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
